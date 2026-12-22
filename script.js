@@ -6,6 +6,17 @@ const secondFace = document.querySelector('.second-face');
 const minFace = document.querySelector('.min-face');
 const hourFace = document.querySelector('.hour-face');
 
+const angles = new Map();
+
+function rotateHand(hand, angle) {
+    const previous = angles.get(hand);
+    // Keep an equivalent angle near the previous one, so the CSS transition
+    // crosses twelve by moving forward a fraction, not by jumping backward.
+    if (previous !== undefined) angle += 360 * Math.round((previous - angle) / 360);
+    angles.set(hand, angle);
+    hand.style.transform = `rotate(${angle}deg)`;
+}
+
 function setDate() {
     const now = new Date();
     
@@ -13,24 +24,23 @@ function setDate() {
     const seconds = now.getSeconds();
     const secondsDeg = ((seconds / 60) * 360) + 90; // seconds/60*360 for 100% based and +90 to offset for starting the hand at 12 o clock (i.e. transform: rotate(90deg))
     
-    secondFace.innerHTML = seconds;
-    secondHand.style.transform = `rotate(${secondsDeg}deg)`;
+    if (secondFace) secondFace.textContent = seconds;
+    rotateHand(secondHand, secondsDeg);
 
     // minutes hand
     const mins = now.getMinutes();
-    const minsDeg = ((mins / 60) * 360) + 90;
+    const minsDeg = (((mins + seconds / 60) / 60) * 360) + 90;
 
-    minFace.innerHTML = mins;
-    minHand.style.transform = `rotate(${minsDeg}deg)`;
+    if (minFace) minFace.textContent = mins;
+    rotateHand(minHand, minsDeg);
 
     // hour hand
     const hours = now.getHours();
-    const hoursDeg = ((hours / 12) * 360) + 90;
+    const hoursDeg = ((((hours % 12) + mins / 60 + seconds / 3600) / 12) * 360) + 90;
 
-    hourFace.innerHTML = hours;
-    hourHand.style.transform = `rotate(${hoursDeg}deg)`;
-
-    // TODO: Add faces with numbers on the edge of each hand
+    if (hourFace) hourFace.textContent = hours;
+    rotateHand(hourHand, hoursDeg);
 }
 
-setInterval(setDate, 1000)
+setDate();
+setInterval(setDate, 1000);
