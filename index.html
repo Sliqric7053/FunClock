@@ -1,24 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>JS + CSS Clock</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-    <div class="clock">
-      <div class="clock-face">
-        <div class="hand hour-hand">
-          <span class="face hour-face">hour</span>
-        </div>
-        <div class="hand min-hand">
-          <span class="face min-face">min</span>
-        </div>
-        <div class="hand second-hand">
-          <span class="face second-face">second</span>
-        </div>
-      </div>
-    </div>
-  <script src="./script.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>FunClock</title><link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="lab.css"></head>
+<body class="suite chrono"><main class="suite-shell">
+<header class="suite-header"><span class="brand"><span class="brand-glyph" aria-hidden="true">02</span> <span>PLAYGROUND<span class="brand-slash"> / </span>TIME</span></span><span class="suite-chip">LOCAL FIRST</span></header>
+<section class="hero"><p class="eyebrow">TIME SYSTEM / 02</p><h1>FunClock<span>.</span></h1><p>A quiet clock and a place to decide what to do next.</p></section>
+<div class="workspace"><section class="suite-panel time-panel" aria-labelledby="time-title"><div class="panel-top"><div><p class="eyebrow">DEVICE TIME</p><h2 id="time-title">Local time</h2></div><span class="suite-chip">LIVE</span></div>
+<div class="time-display"><div class="clock" aria-hidden="true"><div class="clock-face"><span class="dial-label north">12</span><span class="dial-label east">3</span><span class="dial-label south">6</span><span class="dial-label west">9</span><div class="hand hour-hand"><span class="face hour-face"></span></div><div class="hand min-hand"><span class="face min-face"></span></div><div class="hand second-hand"><span class="face second-face"></span></div><i class="pivot"></i></div></div><div><time id="digital-time">00:00:00</time><p class="date-line" id="local-date"></p></div></div>
+<div class="focus-block"><div class="panel-top"><div><p class="eyebrow">INTERVAL</p><h2>Focus timer</h2></div><output id="focus-countdown" class="metric">00:00</output></div><div class="controls"><button type="button" class="suite-button" data-minutes="10">Start 10 min</button><button type="button" class="suite-button" data-minutes="25">Start 25 min</button><button type="button" class="suite-button" id="stop-focus">Stop</button></div><p class="suite-status" id="focus-status" role="status">No active interval.</p></div></section><aside><section class="suite-ai lab-ai" aria-labelledby="coach-title">
+<div class="eyebrow"><span class="signal" aria-hidden="true"></span> ON-DEVICE ASSIST</div>
+<h2 id="coach-title">Focus planner</h2><p>Write a goal and get three small steps. It won’t start your timer.</p>
+<label class="field" for="focus-goal">What are you working on?</label><textarea id="focus-goal" maxlength="160" rows="2" placeholder="e.g. Outline the first two slides"></textarea><label class="field" for="plan-duration">Plan length</label><select id="plan-duration"><option value="10">10 minutes</option><option value="25">25 minutes</option></select><p id="ai-status" class="suite-status" role="status">Optional. Checking local AI may lead Chrome to prepare or download its model. The app works without it.</p>
+<div class="controls"><button type="button" class="suite-button suite-button--primary" id="ai-check" disabled>Check local AI</button><button type="button" class="suite-button suite-button--primary" id="ai-run" hidden disabled>Generate on device</button><button type="button" class="suite-button" id="ai-cancel" hidden>Cancel</button></div>
+<div class="ai-result" id="ai-output" aria-live="polite" hidden></div></section></aside></div>
+<footer>PLAYGROUND <span aria-hidden="true">·</span> TIME / 02</footer>
+</main><script src="local-ai.js" defer></script><script src="coach-ui.js" defer></script><script src="script.js" defer></script></body></html>
