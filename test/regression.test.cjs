@@ -15,7 +15,14 @@ test('renders on load and positions minute and hour hands fractionally', () => {
   assert.equal(hands['.second-hand'].style.transform, 'rotate(270deg)');
   assert.equal(hands['.min-hand'].style.transform, 'rotate(273deg)');
   assert.equal(hands['.hour-hand'].style.transform, 'rotate(195.25deg)');
+  now = new Date(2026, 1, 1, 11, 59, 59);
+  tick();
+  const degrees = hand => Number(hands[hand].style.transform.match(/rotate\(([-.\d]+)deg\)/)[1]);
+  const before = ['.hour-hand', '.min-hand', '.second-hand'].map(degrees);
   now = new Date(2026, 1, 1, 12, 0, 0);
   tick();
-  assert.equal(hands['.hour-hand'].style.transform, 'rotate(90deg)');
+  ['.hour-hand', '.min-hand', '.second-hand'].forEach((hand, i) => {
+    const movement = degrees(hand) - before[i];
+    assert.ok(movement > 0 && movement <= 6.01, hand + ': ' + movement);
+  });
 });
